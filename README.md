@@ -93,36 +93,4 @@ db.users.updateOne({ email: "your-email@example.com" }, { $set: { role: "admin" 
 
 Log out and log in again so the new role is reflected in the JWT.
 
-## API documentation
 
-See [`docs/API.md`](docs/API.md) for endpoints, request bodies and authorization. Health check: `GET /api/health`.
-
-## Deployment
-
-A Render blueprint is included as `render.yaml`. Create a MongoDB Atlas database, create a Render Web Service from your GitHub repository, set all environment variables in Render, and deploy. For production, set:
-
-- `NODE_ENV=production`
-- `CLIENT_URL` to the deployed app origin
-- `MONGODB_URI` to the Atlas connection string
-- `JWT_SECRET` to a unique long random secret
-- GitHub callback URL to `https://YOUR-DOMAIN/api/auth/github/callback`
-- `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_FROM`
-
-**Deployment link:** Add the real URL after you deploy. A live URL cannot be generated from this ZIP because it requires your GitHub, MongoDB Atlas and hosting accounts/credentials. Do not submit a fake deployment URL.
-
-## Assignment evidence checklist
-
-- [x] Phase 1 — REST API structure, Mongoose schemas, MVC folder structure and base server.
-- [x] Phase 2 — bcrypt, JWT, GitHub OAuth integration points, protected routes and RBAC.
-- [x] Phase 3 — show CRUD, booking/cancellation logic and Nodemailer email integration.
-- [x] Phase 4 — EventEmitter, Socket.IO chat and live seat updates.
-- [x] Phase 5 — API documentation, GitHub-ready project, Render configuration and demo seed data.
-- [ ] Add your own screenshots after running the application and testing it.
-- [ ] Push to your GitHub repository and paste the real repository URL into your submission.
-- [ ] Deploy and paste the real deployment URL into your submission.
-
-The last three are account-specific submission evidence and must be completed from your accounts; they are not fabricated in this project.
-
-## Important for viva
-
-Be prepared to explain the request path (`route → auth middleware → controller → Mongoose model → response`), JWT verification, admin middleware, the conditional seat decrement, booking cancellation/seat restoration, EventEmitter-to-Socket.IO event flow, and SMTP configuration.
