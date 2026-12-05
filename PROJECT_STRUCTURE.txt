@@ -1,0 +1,19 @@
+bookmyshow-capstone/
+├── public/                 Responsive frontend (HTML/CSS/JS)
+├── src/
+│   ├── config/             MongoDB connection
+│   ├── controllers/        Auth, show and booking business logic
+│   ├── events/             Node EventEmitter event bus
+│   ├── middleware/         JWT authentication and RBAC
+│   ├── models/              Mongoose User, Show and Booking schemas
+│   ├── routes/              REST API routes
+│   ├── services/            Nodemailer email service
+│   ├── sockets/             Socket.IO real-time communication
+│   ├── utils/               Async handler and JWT helper
+│   └── server.js            Express + HTTP + Socket.IO bootstrap
+├── scripts/seed.js          Demo data and admin account
+├── docs/API.md              API reference
+├── docs/TESTING.md          End-to-end testing checklist
+├── .env.example             Environment variable template
+├── render.yaml              Render deployment blueprint
+└── README.md                Setup and submission guide
