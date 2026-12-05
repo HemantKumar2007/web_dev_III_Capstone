@@ -46,5 +46,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'index.html')));
 app.use((err, req, res, next) => { console.error(err); res.status(err.status || 500).json({ message: err.message || 'Internal server error.' }); });
 const PORT = process.env.PORT || 5000;
-connectDB().then(() => server.listen(PORT, () => console.log(`Book My Show running at http://localhost:${PORT}`))).catch(err => { console.error('Startup failed:', err.message); process.exit(1); });
+server.listen(PORT, () => {
+  console.log(`Book My Show running at port ${PORT}`);
+});
 module.exports = { app, server, io };
